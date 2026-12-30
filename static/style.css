@@ -1,11 +1,11 @@
 :root{
-  --bg:#fdfdff; --text:#24272c; --sub:#5b616b; --head:#3f5a80;
-  --line:#d8dce3; --rule:#878d97; --step:#eef2f8;
+  --bg:#faf7f0; --text:#24272c; --sub:#625d66; --head:#54457f;
+  --line:#e0dad0; --rule:#8d8791; --step:#f1eff8;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);
-  font:400 1rem/1.7 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  font:400 1rem/1.7 "SUIT Variable",SUIT,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
   word-break:keep-all;overflow-wrap:break-word}
 a{color:var(--head);text-decoration:underline dotted 1px;text-underline-offset:.2em}
 a:hover{text-decoration-style:solid}
@@ -34,6 +34,10 @@ h2.plain{border:0;margin:3rem 0 1.75rem;padding:0}
 .profile ul{list-style:none;padding:0;margin:0}
 .photo{flex:none;width:9.6rem;height:9.6rem;border-radius:50%;object-fit:cover}
 .empty{display:grid;place-content:center;text-align:center;border:1px dashed var(--rule);color:var(--sub);font-size:.8rem;line-height:1.5}
+
+.save{margin-top:.6rem;padding:.45rem .9rem;border:1px solid var(--rule);border-radius:6px;background:none;color:var(--head);font-family:inherit;font-size:.9rem;font-weight:600;line-height:1.4;cursor:pointer}
+.save:hover{border-color:var(--head)}
+.save:focus-visible{outline:2px solid var(--head);outline-offset:3px}
 
 /* 경력·프로젝트 접기 */
 .group summary{list-style:none;cursor:pointer}
@@ -109,22 +113,24 @@ time{color:var(--sub);white-space:nowrap}
   .flow li:not(:last-child)::before{left:calc(1.4rem - 3px);top:calc(100% + .8rem);transform:rotate(135deg)}
 }
 @media print{
-  .top,.foot,.empty,.attach{display:none}
-  .wrap{padding:0;max-width:none}
+  .top,.foot,.empty,.attach,.save{display:none}
+  .wrap{padding:0 2px;max-width:none}
   .resume{font-size:.8rem;line-height:1.45}
   .resume h2{font-size:1.1rem;margin:1.1rem 0 .5rem;padding-bottom:.2rem}
   .resume h3{font-size:.9rem}
   .resume li+li{margin-top:.1rem}
   .resume .job+.job{margin-top:.6rem}
-  .group>summary{position:static}
+  .group>summary{position:static;background:none;box-shadow:none}
+  .logo{box-shadow:none;border:1px solid var(--line)}
   details::details-content{content-visibility:visible;block-size:auto}
   .group h2::after,.more{display:none}
-  figure,.job{break-inside:avoid}
+  figure,.job,.card{break-inside:avoid}
+  .card{break-after:avoid}
   h2,h3,h4,h5{break-after:avoid}
 }
 
 /* 가로로 긴 구조도: 휴대폰에서는 옆으로 밀어서 봅니다 */
-.wide img{border:0}
+.wide img{border:0;mix-blend-mode:multiply}
 .hint{display:none}
 @media (max-width:42rem){
   .wide a,.wide .pan{display:block;overflow-x:auto}

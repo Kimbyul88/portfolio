@@ -8,6 +8,7 @@
   <li><strong>이메일:</strong> <a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a></li>
   <li><strong>GitHub:</strong> <a href="https://github.com/{{ config.extra.github }}">{{ config.extra.github }}</a></li>
 </ul>
+<button class="save" type="button" data-print hidden>PDF로 저장</button>
 <h2>핵심 역량</h2>
 <ul>{% for s in r.strengths %}<li>{{ s }}</li>{% endfor %}</ul>
 <h2>경력</h2>

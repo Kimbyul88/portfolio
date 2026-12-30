@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}포트폴리오{% endblock %} - 김별</title>
 <meta name="description" content="{{ config.description }}">
-<link rel="stylesheet" href="{{ get_url(path='fonts/pretendard.css') }}">
+<link rel="stylesheet" href="{{ get_url(path='fonts/suit.css') }}">
 <link rel="stylesheet" href="{{ get_url(path='style.css') }}">
 </head>
 <body>
@@ -19,5 +19,6 @@
 </div></header>
 <main class="wrap">{% block content %}{% endblock %}</main>
 <!-- <footer class="foot"><a href="https://www.getzola.org/">Zola</a>로 제작</footer> -->
+<script src="{{ get_url(path='print.js') }}"></script>
 </body>
 </html>
