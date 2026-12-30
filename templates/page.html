@@ -1,5 +1,5 @@
 {% extends "base.html" %}
 {% import "macros.html" as m %}
 {% block title %}{{ page.title }}{% endblock %}
-{% block content %}{{ m::project(page=page) }}
+{% block content %}{{ m::project(page=page, full=true) }}
 <p><a href="/">전체 포트폴리오 보기</a></p>{% endblock %}

@@ -12,7 +12,7 @@ stack = "Next.js, Three.js, OpenAI Realtime API, PostgreSQL"
 links = [{ name = "Website", url = "https://www.thelifememory.com" }]
 +++
 
-#### 주요 기여
+### 주요 기여
 
 - 앨범 편집 화면과 3D 전시관에 들어서는 공유 페이지 개발
 - KG이니시스·포트원 결제 연동, iOS·Android 앱 출시

@@ -10,10 +10,13 @@
   {% if config.extra.photo %}<img class="photo" src="{{ get_url(path=config.extra.photo) }}" alt="김별 프로필 사진">
   {% else %}<span class="photo empty">🖼 첨부:<br>프로필 사진</span>{% endif %}
   <ul>
-    <li>Email: <a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a></li>
-    <li>GitHub: <a href="https://github.com/{{ config.extra.github }}">@{{ config.extra.github }}</a></li>
+    <li>이메일: <a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a></li>
+    <li>GitHub: <a href="https://github.com/{{ config.extra.github }}">{{ config.extra.github }}</a></li>
   </ul>
 </div>
+<nav class="jump" aria-label="프로젝트 바로가기"><ul>
+{% for page in p.pages %}<li><a href="#{{ page.slug }}">{{ page.title }}</a></li>{% endfor %}
+</ul></nav>
 
 {% for g in p.extra.groups %}
 <section>

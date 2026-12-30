@@ -1,1 +1,1 @@
-<figure class="shot{% if wide %} wide{% endif %}"><a href="{{ get_url(path=src) }}"><img src="{{ get_url(path=src) }}" alt="{{ alt }}" loading="lazy"></a><figcaption>{{ caption }}</figcaption></figure>
+<figure class="shot{% if wide %} wide{% endif %}">{% if wide %}<p class="hint">옆으로 밀어서 보세요</p>{% endif %}<a href="{{ get_url(path=src) }}"><img src="{{ get_url(path=src) }}" alt="{{ alt }}" loading="lazy"></a><figcaption>{{ caption }}</figcaption></figure>
