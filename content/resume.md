@@ -17,7 +17,7 @@ name = "서강퓨처랩"
 role = "연구원"
 date = "2026. 01. - 현재"
 items = [
-  "디지털 앨범 서비스 [The Life Memory](/#thelifememory)를 기획하고 개발합니다.",
+  "디지털 앨범 서비스 [The Life Memory](/portfolio/thelifememory/)를 기획하고 개발합니다.",
   "KG이니시스·포트원 결제를 연동하고 iOS·Android 앱을 출시했습니다.",
   "앨범 편집을 음성 대화로 바꾼 AI 인터뷰 기능을 개발해 베타 테스트하고 있습니다.",
 ]

@@ -23,7 +23,7 @@
   <h2>학력 및 교육</h2>
   {% for e in p.extra.education %}<div class="job"><h3>{{ e.name }}</h3><p>{{ e.note }}</p><p><time>{{ e.date }}</time></p></div>{% endfor %}
   <h2>프로젝트</h2>
-  {% for x in r.projects %}<div class="job"><h3><a href="/#{{ x.slug }}">{{ x.name }}</a></h3><p>{{ x.text }}</p>{% if x.note %}<p>{{ x.note }}</p>{% endif %}<p><time>{{ x.date }}</time></p></div>{% endfor %}
+  {% for x in r.projects %}<div class="job"><h3><a href="/portfolio/{{ x.slug }}/">{{ x.name }}</a></h3><p>{{ x.text }}</p>{% if x.note %}<p>{{ x.note }}</p>{% endif %}<p><time>{{ x.date }}</time></p></div>{% endfor %}
 </div>
 <div>
   <h2>자격증</h2>

@@ -31,4 +31,12 @@
 <section><h2>학력 및 교육</h2><ul class="lines">
 {% for e in p.extra.education %}<li><strong>{{ e.name }}</strong><br>{{ e.note }} <small>{{ e.date }}</small></li>{% endfor %}
 </ul></section>
+<script>
+// 글 중간에서 구역을 접으면 접은 제목이 화면에 남도록 그 자리로 옮깁니다
+document.querySelectorAll('.group').forEach(function (d) {
+  d.addEventListener('toggle', function () {
+    if (!d.open && d.getBoundingClientRect().top < 0) d.scrollIntoView();
+  });
+});
+</script>
 {% endblock %}
