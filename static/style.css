@@ -37,14 +37,21 @@ h2.plain{border:0;margin:3rem 0 1.75rem;padding:0}
 
 /* 경력·프로젝트 접기 */
 .group summary{list-style:none;cursor:pointer}
-.group>summary{position:sticky;top:0;z-index:1;margin:3.25rem 0 1.5rem;padding-top:.75rem;background:var(--bg)}
+.group>summary{position:sticky;top:0;z-index:1;margin:3.25rem 0 1.5rem;padding-top:.75rem;background:var(--bg);box-shadow:-4px 0 var(--bg),4px 0 var(--bg)}
 html{scroll-padding-top:4.5rem}
 .group summary::-webkit-details-marker{display:none}
 .group summary:focus-visible{outline:2px solid var(--head);outline-offset:3px}
 .group h2{display:flex;justify-content:space-between;align-items:center;margin:0}
-.group h2::after,.fold .card::after{content:"";flex:none;width:.6rem;height:.6rem;margin:0 .3rem;border:solid var(--sub);border-width:0 2px 2px 0;transform:rotate(45deg)}
-.fold .card::after{margin:.6rem .3rem 0 auto}
-.group[open] h2::after,.fold[open] .card::after{transform:rotate(225deg)}
+.group h2::after,.more::after{content:"";flex:none;width:.6rem;height:.6rem;margin:0 .3rem;border:solid var(--sub);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.fold summary p{margin-bottom:.5rem}
+.fold summary .meta{margin:0}
+.more{display:inline-flex;align-items:center;gap:.35rem;padding:.25rem 0;color:var(--head);font-weight:600}
+.more::after{width:.45rem;height:.45rem;margin:-.2rem .2rem 0;border-color:currentColor}
+.fold[open] .more::after{margin-top:.25rem}
+.fold[open] .show,.fold:not([open]) .hide{display:none}
+.fold[open]>summary{margin-bottom:1rem}
+.fold summary:hover .more{text-decoration:underline 1px;text-underline-offset:.2em}
+.group[open] h2::after,.fold[open] .more::after{transform:rotate(225deg)}
 .group summary:hover h2{border-color:var(--head)}
 
 .entry{scroll-margin-top:1rem}
@@ -54,7 +61,6 @@ html{scroll-padding-top:4.5rem}
 .logo.empty{font-size:.7rem}
 .card h1{font-size:1.625rem;margin:0}
 .card h3{font-size:1.375rem}
-.fold summary:hover h3{text-decoration:underline 1px;text-underline-offset:.2em}
 .meta{margin:0;font-size:.875rem;line-height:1.55;color:var(--sub)}
 .meta span{display:block}
 /* 본문 제목: 첫 화면은 h4·h5, 프로젝트 페이지는 h2·h3 */
@@ -112,7 +118,7 @@ time{color:var(--sub);white-space:nowrap}
   .resume .job+.job{margin-top:.6rem}
   .group>summary{position:static}
   details::details-content{content-visibility:visible;block-size:auto}
-  .group h2::after,.fold .card::after{display:none}
+  .group h2::after,.more{display:none}
   figure,.job{break-inside:avoid}
   h2,h3,h4,h5{break-after:avoid}
 }

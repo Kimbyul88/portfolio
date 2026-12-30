@@ -15,8 +15,8 @@
       </p>
     </div>
   </div>
-  {% if not full %}</summary>{% endif %}
   <p>{{ page.description }}</p>
+  {% if not full %}<span class="more"><span class="show">자세히 보기</span><span class="hide">접기</span></span></summary>{% endif %}
   {% if full %}<div class="body full">{{ page.content | replace(from="<h3", to="<h2") | replace(from="</h3>", to="</h2>") | replace(from="<h4", to="<h3") | replace(from="</h4>", to="</h3>") | safe }}</div>
   {% else %}<div class="body">{{ page.content | replace(from="<h4", to="<h5") | replace(from="</h4>", to="</h5>") | replace(from="<h3", to="<h4") | replace(from="</h3>", to="</h4>") | safe }}</div>
   <p><a href="{{ page.path }}">이 글만 따로 보기</a></p></details>{% endif %}
