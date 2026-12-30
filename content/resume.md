@@ -50,4 +50,10 @@ slug = "festival"
 date = "2025. 08. - 2025. 09."
 text = "축제 정보와 스탬프 랠리, 게임"
 note = "축제 기간 5,221명 이용"
+
+[[extra.projects]]
+name = "프론트엔드 교육 자료"
+slug = "frontend-education"
+text = "멋쟁이사자처럼 대학 신입 부원 교육"
+note = "HTML, CSS부터 React, 배포까지 커리큘럼 설계"
 +++
