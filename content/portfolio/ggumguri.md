@@ -4,6 +4,7 @@ description = "껌구리 번역기와 스튜디오는 기후 캐릭터 '껌구�
 weight = 2
 
 [extra]
+fold = true
 group = "프로젝트"
 logo = "images/ggumguri/logo.png"
 role = "공동 기획, 개발 전담"

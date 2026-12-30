@@ -1,7 +1,9 @@
 {# full=true: 프로젝트 페이지(제목 h1). full=false: 첫 화면(제목 h3, 본문 제목은 한 단계씩 내림) #}
+{# 프로젝트 파일의 [extra]에 fold = true가 있으면 첫 화면에서 본문을 접어 둠 #}
 {% macro project(page, full=false) %}
+{% set fold = page.extra.fold | default(value=false) and not full %}
 <article class="entry" id="{{ page.slug }}">
-  {% if not full %}<details class="fold"><summary>{% endif %}
+  {% if fold %}<details class="fold"><summary>{% endif %}
   <div class="card">
     {% if page.extra.logo %}<img class="logo" src="{{ get_url(path=page.extra.logo) }}" alt="{{ page.title }} 로고" width="64" height="64">
     {% else %}<span class="logo empty">🖼 로고</span>{% endif %}
@@ -16,9 +18,8 @@
     </div>
   </div>
   <p>{{ page.description }}</p>
-  {% if not full %}<span class="more"><span class="show">자세히 보기</span><span class="hide">접기</span></span></summary>{% endif %}
+  {% if fold %}<span class="more"><span class="show">Deep dive</span><span class="hide">접기</span></span></summary>{% endif %}
   {% if full %}<div class="body full">{{ page.content | replace(from="<h3", to="<h2") | replace(from="</h3>", to="</h2>") | replace(from="<h4", to="<h3") | replace(from="</h4>", to="</h3>") | safe }}</div>
-  {% else %}<div class="body">{{ page.content | replace(from="<h4", to="<h5") | replace(from="</h4>", to="</h5>") | replace(from="<h3", to="<h4") | replace(from="</h3>", to="</h4>") | safe }}</div>
-  <p><a href="{{ page.path }}">이 글만 따로 보기</a></p></details>{% endif %}
+  {% else %}<div class="body">{{ page.content | replace(from="<h4", to="<h5") | replace(from="</h4>", to="</h5>") | replace(from="<h3", to="<h4") | replace(from="</h3>", to="</h4>") | safe }}</div>{% endif %}{% if fold %}</details>{% endif %}
 </article>
 {% endmacro %}

@@ -4,6 +4,7 @@ description = "The Life Memory는 사진과 인생 이야기를 3D 전시관으�
 weight = 1
 
 [extra]
+fold = true
 group = "경력"
 logo = "images/thelifememory-logo.png"
 role = "연구원 (기획, 프론트엔드, UX/UI, 일부 백엔드)"
