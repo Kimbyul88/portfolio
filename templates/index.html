@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block content %}
+{% set p = get_section(path="portfolio/_index.md") %}
+<h1>{{ section.title }}</h1>
+<div class="body">{{ section.content | safe }}</div>
+
+<h2 class="plain">프로필</h2>
+<div class="profile">
+  {% if config.extra.photo %}<img class="photo" src="{{ get_url(path=config.extra.photo) }}" alt="김별 프로필 사진">
+  {% else %}<span class="photo empty">🖼 첨부:<br>프로필 사진</span>{% endif %}
+  <ul>
+    <li>Email: <a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a></li>
+    <li>GitHub: <a href="https://github.com/{{ config.extra.github }}">@{{ config.extra.github }}</a></li>
+  </ul>
+</div>
+
+{% for g in p.extra.groups %}
+<section>
+<h2>{{ g }}</h2>
+{% for page in p.pages %}{% if page.extra.group == g %}{{ m::project(page=page) }}{% endif %}{% endfor %}
+</section>
+{% endfor %}
+
+<section><h2>수상</h2><ul class="lines">
+{% for a in p.extra.awards %}<li>{{ a.name }} <small>{{ a.note }}, {{ a.date }}</small></li>{% endfor %}
+</ul></section>
+<section><h2>자격증</h2><ul class="lines">
+{% for c in p.extra.certs %}<li>{{ c.name }} <small>{{ c.date }}</small></li>{% endfor %}
+</ul></section>
+<section><h2>학력 및 교육</h2><ul class="lines">
+{% for e in p.extra.education %}<li><strong>{{ e.name }}</strong><br>{{ e.note }} <small>{{ e.date }}</small></li>{% endfor %}
+</ul></section>
+{% endblock %}

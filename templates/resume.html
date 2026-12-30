@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}이력서{% endblock %}
+{% block content %}
+{% set r = page.extra %}{% set p = get_section(path="portfolio/_index.md") %}
+<div class="resume">
+<h1>김별 <span>{{ r.job }}</span></h1>
+<ul class="contact">
+  <li><strong>이메일:</strong> <a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a></li>
+  <li><strong>GitHub:</strong> <a href="https://github.com/{{ config.extra.github }}">{{ config.extra.github }}</a></li>
+</ul>
+<h2>핵심 역량</h2>
+<ul>{% for s in r.strengths %}<li>{{ s }}</li>{% endfor %}</ul>
+<h2>경력</h2>
+{% for j in r.jobs %}
+<div class="job"><h3>{{ j.name }}</h3>
+<p class="row"><span>{{ j.role }}</span><time>{{ j.date }}</time></p>
+<ul>{% for i in j.items %}<li>{{ i }}</li>{% endfor %}</ul></div>
+{% endfor %}
+<h2>기술</h2>
+<p>{{ r.skills }}</p>
+<div class="cols">
+<div>
+  <h2>학력 및 교육</h2>
+  {% for e in p.extra.education %}<div class="job"><h3>{{ e.name }}</h3><p>{{ e.note }}</p><p><time>{{ e.date }}</time></p></div>{% endfor %}
+  <h2>프로젝트</h2>
+  {% for x in r.projects %}<div class="job"><h3><a href="/#{{ x.slug }}">{{ x.name }}</a></h3><p>{{ x.text }}</p>{% if x.note %}<p>{{ x.note }}</p>{% endif %}<p><time>{{ x.date }}</time></p></div>{% endfor %}
+</div>
+<div>
+  <h2>자격증</h2>
+  {% for c in p.extra.certs %}<p class="row"><span>{{ c.name }}</span><time>{{ c.date }}</time></p>{% endfor %}
+  <h2>수상</h2>
+  {% for a in p.extra.awards %}<div class="job"><p class="row"><strong>{{ a.name }}</strong><time>{{ a.date }}</time></p><p>{{ a.note }}</p></div>{% endfor %}
+</div>
+</div>
+</div>
+{% endblock %}

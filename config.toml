@@ -1,0 +1,16 @@
+# 배포한 뒤 실제 주소로 바꿔 주세요.
+base_url = "/"
+title = "김별"
+description = "기획부터 출시까지 책임지는 프로덕트 엔지니어 김별의 포트폴리오"
+default_language = "ko"
+compile_sass = false
+build_search_index = false
+
+[markdown]
+smart_punctuation = false
+
+[extra]
+email = "byul88byul@gmail.com"
+github = "Kimbyul88"
+# 프로필 사진을 static/images/에 넣고 파일 이름을 적으면 나옵니다. 예: "images/profile.jpg"
+photo = "images/profile.jpg"

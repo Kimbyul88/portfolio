@@ -1,0 +1,19 @@
+{% macro project(page) %}
+<article class="entry" id="{{ page.slug }}">
+  <div class="card">
+    {% if page.extra.logo %}<img class="logo" src="{{ get_url(path=page.extra.logo) }}" alt="{{ page.title }} 로고" width="64" height="64">
+    {% else %}<span class="logo empty">🖼 로고</span>{% endif %}
+    <div>
+      <h3>{{ page.title }}</h3>
+      <p class="meta">
+        {% if page.extra.links %}<span>{% for l in page.extra.links %}<a href="{{ l.url }}">{{ l.name }}</a>{% if not loop.last %} | {% endif %}{% endfor %}</span>{% endif %}
+        <span>{{ page.extra.role }}</span>
+        <span>{{ page.extra.period }}</span>
+        <span>{{ page.extra.stack }}</span>
+      </p>
+    </div>
+  </div>
+  <p>{{ page.description }}</p>
+  <div class="body">{{ page.content | safe }}</div>
+</article>
+{% endmacro %}

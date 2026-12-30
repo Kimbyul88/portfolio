@@ -1,0 +1,6 @@
+<figure class="flow"><ol>
+{%- for line in body | trim | split(pat="
+") %}{% set c = line | split(pat="|") %}{% set who = c[0] | trim %}
+<li{% if who == "사람" %} class="human"{% endif %}><span class="who">{{ who }}</span><strong>{{ c[1] | trim }}</strong><span class="note">{{ c[2] | trim }}</span></li>
+{%- endfor %}
+</ol><figcaption>{{ caption }}</figcaption></figure>
