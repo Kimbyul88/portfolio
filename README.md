@@ -4,8 +4,14 @@ Zola로 만든 사이트입니다.
 
 ## 내 컴퓨터에서 보기
 
-    brew install zola
-    zola serve
+Zola 0.22.0을 씁니다. Vercel에서 쓰는 버전과 같습니다. `brew install zola`로 받는 0.23 이상에서는 템플릿 문법이 달라 오류가 납니다.
+처음 한 번만 이 폴더에 받습니다(Apple Silicon Mac 기준).
+
+    curl -fsSL https://github.com/getzola/zola/releases/download/v0.22.0/zola-v0.22.0-aarch64-apple-darwin.tar.gz | tar -xz zola
+
+그다음부터는 앞에 `./`를 붙여 실행합니다.
+
+    ./zola serve
 
 http://127.0.0.1:1111 을 열면 됩니다. 글을 저장하면 화면이 바로 바뀝니다.
 

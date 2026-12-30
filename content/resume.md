@@ -23,7 +23,7 @@ items = [
 ]
 
 [[extra.jobs]]
-name = "학원"
+name = "수학 입시학원 아르바이트"
 role = "채점 조교"
 date = "2023. 09. - 2023. 12."
 items = [

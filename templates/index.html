@@ -14,15 +14,12 @@
     <li>GitHub: <a href="https://github.com/{{ config.extra.github }}">{{ config.extra.github }}</a></li>
   </ul>
 </div>
-<nav class="jump" aria-label="프로젝트 바로가기"><ul>
-{% for page in p.pages %}<li><a href="#{{ page.slug }}">{{ page.title }}</a></li>{% endfor %}
-</ul></nav>
 
 {% for g in p.extra.groups %}
-<section>
-<h2>{{ g }}</h2>
+<details class="group" open>
+<summary><h2>{{ g }}</h2></summary>
 {% for page in p.pages %}{% if page.extra.group == g %}{{ m::project(page=page) }}{% endif %}{% endfor %}
-</section>
+</details>
 {% endfor %}
 
 <section><h2>수상</h2><ul class="lines">

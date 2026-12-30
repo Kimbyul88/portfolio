@@ -11,13 +11,13 @@
 <body>
 {% set here = current_path | default(value="/") %}
 <header class="top"><div class="bar">
-  <a class="home" href="/">kim-byul</a>
+  <a class="home" href="/">Kim Byul</a>
   <nav aria-label="주 메뉴"><ul>
     <li><a href="/resume/"{% if here is starting_with("/resume") %} aria-current="page"{% endif %}>이력서</a></li>
     <li><a href="/"{% if here == "/" %} aria-current="page"{% elif here is starting_with("/portfolio") %} aria-current="true"{% endif %}>포트폴리오</a></li>
   </ul></nav>
 </div></header>
 <main class="wrap">{% block content %}{% endblock %}</main>
-<footer class="foot"><a href="https://www.getzola.org/">Zola</a>로 제작</footer>
+<!-- <footer class="foot"><a href="https://www.getzola.org/">Zola</a>로 제작</footer> -->
 </body>
 </html>
