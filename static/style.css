@@ -104,4 +104,4 @@ time{color:var(--sub);white-space:nowrap}
 
 /* 휴대폰 화면 두 장을 나란히 */
 .pair div{display:flex;gap:1.5rem}
-.pair img{width:calc(50% - .75rem);max-width:18rem;height:auto;border:1px solid var(--line)}
+.pair img{width:calc(50% - .75rem);max-width:16rem;height:auto;border:1px solid var(--line);border-radius:1.1rem}

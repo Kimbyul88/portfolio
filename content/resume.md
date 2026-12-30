@@ -6,8 +6,8 @@ template = "resume.html"
 job = "프로덕트 엔지니어"
 skills = "React, Next.js, TypeScript, Three.js, Python, FastAPI, PostgreSQL, Supabase, GPT·Claude·Gemini API, GitHub"
 strengths = [
-  "React, Next.js, TypeScript를 활용한 웹 서비스 개발",
-  "GPT·Claude·Gemini API를 활용한 업무 자동화 도구 개발",
+  "React, Next.js, TypeScript로 웹 서비스 개발",
+  "GPT·Claude·Gemini API로 업무 자동화 도구 개발",
   "기획부터 결제 연동, 앱 심사까지 서비스 출시 과정 담당",
   "AI가 작성한 코드의 검증과 구조 개선",
 ]
