@@ -1,5 +1,5 @@
 {# full=true: 프로젝트 페이지(제목 h1). full=false: 첫 화면(제목 h3, 본문 제목은 한 단계씩 내림) #}
-{# 프로젝트 파일의 [extra]에 fold = true가 있으면 첫 화면에서 본문을 접어 둠 #}
+{# 프로젝트 파일의 [extra]에 fold = true가 있으면 첫 화면에서 본문을 접어 둠. highlight는 접힌 상태에서도 보이는 핵심 성과 한 줄 #}
 {% macro project(page, full=false) %}
 {% set fold = page.extra.fold | default(value=false) and not full %}
 <article class="entry" id="{{ page.slug }}">
@@ -18,7 +18,7 @@
     </div>
   </div>
   <p>{{ page.description }}</p>
-  {% if fold %}<span class="more"><span class="show">Deep dive</span><span class="hide">접기</span></span></summary>{% endif %}
+  {% if fold %}{% if page.extra.highlight %}<p class="highlight">{{ page.extra.highlight }}</p>{% endif %}<span class="more"><span class="show">문제 해결 과정 보기</span><span class="hide">접기</span></span></summary>{% endif %}
   {% if full %}<div class="body full">{{ page.content | replace(from="<h3", to="<h2") | replace(from="</h3>", to="</h2>") | replace(from="<h4", to="<h3") | replace(from="</h4>", to="</h3>") | safe }}</div>
   {% else %}<div class="body">{{ page.content | replace(from="<h4", to="<h5") | replace(from="</h4>", to="</h5>") | replace(from="<h3", to="<h4") | replace(from="</h3>", to="</h4>") | safe }}</div>{% endif %}{% if fold %}</details>{% endif %}
 </article>

@@ -5,6 +5,7 @@ weight = 1
 
 [extra]
 fold = true
+highlight = "팀 와디즈 펀딩 104% 달성, 누적 사용자 50명"
 group = "경력"
 logo = "images/thelifememory-logo.png"
 role = "연구원 (기획, 프론트엔드, UX/UI, 일부 백엔드)"
@@ -19,8 +20,6 @@ links = [{ name = "Website", url = "https://www.thelifememory.com" }]
 - KG이니시스·포트원 결제 연동, iOS·Android 앱 출시
 - 앨범 편집을 음성 대화로 바꾼 AI 인터뷰 기능 개발 (베타 테스트 중)
 - 계정 페이지 1,475줄을 기능별 파일 6개로 분리
-
-팀이 와디즈 펀딩 104%를 달성했고 지금까지 50명이 서비스를 사용했습니다.
 
 ### 화면을 단순하게 줄여도 앨범 편집이 여전히 어려운 상황
 

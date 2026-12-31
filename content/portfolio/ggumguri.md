@@ -5,6 +5,7 @@ weight = 2
 
 [extra]
 fold = true
+highlight = "콘텐츠 발행 주 1회에서 2회로 증가, 누적 조회수 1만 회"
 group = "프로젝트"
 logo = "images/ggumguri/logo.png"
 role = "공동 기획, 개발 전담"
